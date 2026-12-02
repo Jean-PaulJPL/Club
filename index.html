@@ -441,7 +441,7 @@
                     <div class="nav-card merito-single-card">
                         <div>
                             <select id="select-mes-nov" class="select-mes-merito" aria-label="Mes Noviembre">
-                                <option value="orden-merito-noviembre-2026.jpg">Noviembre 2026</option>
+                                <option value="orden-merito-noviembre-2026.png">Noviembre 2026</option>
                             </select>
                         </div>
                         <button id="btn-toggle-merito-nov" class="btn-card">Ver Orden</button>
@@ -460,7 +460,7 @@
 
                 <!-- DESPLEGABLE CON LA FOTO/TABLA DEL MÉRITO -->
                 <div id="merito-viewer" class="merito-viewer-container">
-                    <img id="merito-img" src="" alt="Orden de Mérito" onerror="mostrarTablaRespaldo()">
+                    <img id="merito-img" src="" alt="Orden de Mérito">
                     
                     <!-- TABLA RESPALDO NOVIEMBRE 2026 -->
                     <table class="tabla-merito" id="tabla-merito-nov" style="display: none;">
@@ -579,6 +579,19 @@
             document.getElementById('tabla-merito-oct').style.display = (mesActivo === 'oct') ? 'table' : 'none';
         }
 
+        function cargarImagenConIntentos(imgElement, listaRutas) {
+            let indice = 0;
+            imgElement.onerror = function() {
+                indice++;
+                if (indice < listaRutas.length) {
+                    imgElement.src = listaRutas[indice];
+                } else {
+                    mostrarTablaRespaldo();
+                }
+            };
+            imgElement.src = listaRutas[0];
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             // COMPROBAR SESIÓN DE USUARIO
             const userData = localStorage.getItem('pep_user');
@@ -606,7 +619,22 @@
             const tablaNov = document.getElementById('tabla-merito-nov');
             const tablaOct = document.getElementById('tabla-merito-oct');
 
-            function toggleMes(mes, imgSrc, btnActual, btnOtro) {
+            const rutasNoviembre = [
+                'orden-merito-noviembre-2026.png',
+                'orden-merito-noviembre-2026.jpg',
+                'orden-merito-noviembre-2026.jpeg',
+                'orden-merito-noviembre-2026.webp',
+                'orden-merito-noviembre.png',
+                'orden-merito-noviembre.jpg'
+            ];
+
+            const rutasOctubre = [
+                'orden-merito-octubre-2026.jpg',
+                'orden-merito-octubre-2026.png',
+                'orden-merito-octubre-2026.jpeg'
+            ];
+
+            function toggleMes(mes, listaRutas, btnActual, btnOtro) {
                 if (meritoViewer.style.display === 'block' && mesActivo === mes) {
                     meritoViewer.style.display = 'none';
                     btnActual.textContent = 'Ver Orden';
@@ -616,22 +644,20 @@
                     tablaNov.style.display = 'none';
                     tablaOct.style.display = 'none';
                     meritoImg.style.display = 'block';
-                    meritoImg.src = imgSrc;
                     meritoViewer.style.display = 'block';
                     btnActual.textContent = 'Ocultar Orden';
                     btnOtro.textContent = 'Ver Orden';
+                    cargarImagenConIntentos(meritoImg, listaRutas);
                 }
             }
 
             if (btnNov && btnOct) {
                 btnNov.addEventListener('click', () => {
-                    const srcNov = document.getElementById('select-mes-nov').value;
-                    toggleMes('nov', srcNov, btnNov, btnOct);
+                    toggleMes('nov', rutasNoviembre, btnNov, btnOct);
                 });
 
                 btnOct.addEventListener('click', () => {
-                    const srcOct = document.getElementById('select-mes-oct').value;
-                    toggleMes('oct', srcOct, btnOct, btnNov);
+                    toggleMes('oct', rutasOctubre, btnOct, btnNov);
                 });
             }
         });
