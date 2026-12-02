@@ -232,6 +232,13 @@
             margin-bottom: 2.5rem;
         }
 
+        /* CONTENEDOR DE TARJETAS DE MÉRITO */
+        .merito-cards-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
         /* GRID NAVEGACIÓN ACCESOS RÁPIDOS */
         .cards-grid {
             display: grid;
@@ -254,7 +261,8 @@
         }
 
         .nav-card.merito-single-card {
-            max-width: 250px;
+            width: 240px;
+            flex-shrink: 0;
         }
 
         .nav-card:hover {
@@ -300,7 +308,7 @@
 
         .select-mes-merito {
             width: 100%;
-            padding: 6px 8px;
+            padding: 6px 12px;
             border-radius: 8px;
             border: 1px solid var(--gris-borde);
             background-color: var(--gris-fondo);
@@ -379,7 +387,7 @@
             body { flex-direction: column; }
             aside.sidebar { width: 100%; height: auto; position: relative; }
             main.main-content { margin-left: 0; padding: 1.2rem; }
-            .nav-card.merito-single-card { max-width: 100%; }
+            .nav-card.merito-single-card { width: 100%; max-width: 100%; }
         }
     </style>
 </head>
@@ -427,20 +435,68 @@
             <!-- SECCIÓN 1: ORDEN DE MÉRITO -->
             <section class="section-block">
                 <h2 class="section-title">🎖️ Orden de mérito</h2>
-                <div class="nav-card merito-single-card">
-                    <div>
-                        <select id="select-mes" class="select-mes-merito" aria-label="Seleccionar mes">
-                            <option value="orden-merito-octubre-2026.jpg">Octubre 2026</option>
-                        </select>
+                
+                <div class="merito-cards-row">
+                    <!-- TARJETA NOVIEMBRE 2026 (IZQUIERDA) -->
+                    <div class="nav-card merito-single-card">
+                        <div>
+                            <select id="select-mes-nov" class="select-mes-merito" aria-label="Mes Noviembre">
+                                <option value="orden-merito-noviembre-2026.jpg">Noviembre 2026</option>
+                            </select>
+                        </div>
+                        <button id="btn-toggle-merito-nov" class="btn-card">Ver Orden</button>
                     </div>
-                    <button id="btn-toggle-merito" class="btn-card">Ver Orden</button>
+
+                    <!-- TARJETA OCTUBRE 2026 (DERECHA) -->
+                    <div class="nav-card merito-single-card">
+                        <div>
+                            <select id="select-mes-oct" class="select-mes-merito" aria-label="Mes Octubre">
+                                <option value="orden-merito-octubre-2026.jpg">Octubre 2026</option>
+                            </select>
+                        </div>
+                        <button id="btn-toggle-merito-oct" class="btn-card">Ver Orden</button>
+                    </div>
                 </div>
 
-                <!-- DESPLEGABLE CON LA FOTO DEL MÉRITO -->
+                <!-- DESPLEGABLE CON LA FOTO/TABLA DEL MÉRITO -->
                 <div id="merito-viewer" class="merito-viewer-container">
-                    <img id="merito-img" src="orden-merito-octubre-2026.jpg" alt="Orden de Mérito Octubre 2026" onerror="this.style.display='none'; document.getElementById('tabla-merito-fallback').style.display='table';">
+                    <img id="merito-img" src="" alt="Orden de Mérito" onerror="mostrarTablaRespaldo()">
                     
-                    <table class="tabla-merito" id="tabla-merito-fallback" style="display: none;">
+                    <!-- TABLA RESPALDO NOVIEMBRE 2026 -->
+                    <table class="tabla-merito" id="tabla-merito-nov" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>Puesto</th>
+                                <th>Nombre y Apellido</th>
+                                <th>Salón</th>
+                                <th>ELO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="puesto-badge-mini puesto-1">1</span></td><td><strong>Jean Paul</strong></td><td>3A</td><td><strong>1145</strong></td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-2">2</span></td><td><strong>Joaquín Arias</strong></td><td>3E</td><td><strong>920</strong></td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-3">3</span></td><td><strong>Alfredo Fortunic</strong></td><td>3A</td><td><strong>672</strong></td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">4</span></td><td>Joaquín Velásquez</td><td>3A</td><td>636</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">5</span></td><td>Valentino Carrasco</td><td>3A</td><td>578</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">6</span></td><td>Leonel Chiguán</td><td>3B</td><td>467</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">7</span></td><td>Miguel Reyna</td><td>3A</td><td>406</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">8</span></td><td>Diego Nuñez</td><td>3A</td><td>391</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">9</span></td><td>Paolo Chávez</td><td>3A</td><td>313</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">10</span></td><td>Gianluca Crisóstomo</td><td>3D</td><td>298</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">11</span></td><td>Caetano Carranza</td><td>3C</td><td>296</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">12</span></td><td>Adrián Villegas</td><td>2A</td><td>283</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">13</span></td><td>José Incio</td><td>1D</td><td>277</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">14</span></td><td>Ariana Chupillón</td><td>3D</td><td>254</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">15</span></td><td>Mirko Pezoa</td><td>3D</td><td>222</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">16</span></td><td>Grecia Salguero</td><td>PRE5</td><td>219</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">17</span></td><td>Nils Angeldonis</td><td>3E</td><td>186</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">18</span></td><td>Luana Chuquilín</td><td>3D</td><td>174</td></tr>
+                            <tr><td><span class="puesto-badge-mini puesto-num">19</span></td><td>Ana Salinas</td><td>3A</td><td>156</td></tr>
+                        </tbody>
+                    </table>
+
+                    <!-- TABLA RESPALDO OCTUBRE 2026 -->
+                    <table class="tabla-merito" id="tabla-merito-oct" style="display: none;">
                         <thead>
                             <tr>
                                 <th>Puesto</th>
@@ -515,6 +571,14 @@
     </main>
 
     <script>
+        let mesActivo = null;
+
+        function mostrarTablaRespaldo() {
+            document.getElementById('merito-img').style.display = 'none';
+            document.getElementById('tabla-merito-nov').style.display = (mesActivo === 'nov') ? 'table' : 'none';
+            document.getElementById('tabla-merito-oct').style.display = (mesActivo === 'oct') ? 'table' : 'none';
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             // COMPROBAR SESIÓN DE USUARIO
             const userData = localStorage.getItem('pep_user');
@@ -534,27 +598,40 @@
                 }
             }
 
-            // LÓGICA DE MOSTRAR / OCULTAR MÉRITO
-            const btnToggleMerito = document.getElementById('btn-toggle-merito');
+            // LÓGICA DE MOSTRAR / OCULTAR MÉRITO (NOVIEMBRE Y OCTUBRE)
+            const btnNov = document.getElementById('btn-toggle-merito-nov');
+            const btnOct = document.getElementById('btn-toggle-merito-oct');
             const meritoViewer = document.getElementById('merito-viewer');
-            const selectMes = document.getElementById('select-mes');
             const meritoImg = document.getElementById('merito-img');
+            const tablaNov = document.getElementById('tabla-merito-nov');
+            const tablaOct = document.getElementById('tabla-merito-oct');
 
-            if (btnToggleMerito && meritoViewer && selectMes && meritoImg) {
-                btnToggleMerito.addEventListener('click', () => {
-                    if (meritoViewer.style.display === 'block') {
-                        meritoViewer.style.display = 'none';
-                        btnToggleMerito.textContent = 'Ver Orden';
-                    } else {
-                        meritoViewer.style.display = 'block';
-                        btnToggleMerito.textContent = 'Ocultar Orden';
-                    }
+            function toggleMes(mes, imgSrc, btnActual, btnOtro) {
+                if (meritoViewer.style.display === 'block' && mesActivo === mes) {
+                    meritoViewer.style.display = 'none';
+                    btnActual.textContent = 'Ver Orden';
+                    mesActivo = null;
+                } else {
+                    mesActivo = mes;
+                    tablaNov.style.display = 'none';
+                    tablaOct.style.display = 'none';
+                    meritoImg.style.display = 'block';
+                    meritoImg.src = imgSrc;
+                    meritoViewer.style.display = 'block';
+                    btnActual.textContent = 'Ocultar Orden';
+                    btnOtro.textContent = 'Ver Orden';
+                }
+            }
+
+            if (btnNov && btnOct) {
+                btnNov.addEventListener('click', () => {
+                    const srcNov = document.getElementById('select-mes-nov').value;
+                    toggleMes('nov', srcNov, btnNov, btnOct);
                 });
 
-                selectMes.addEventListener('change', () => {
-                    meritoImg.src = selectMes.value;
-                    meritoImg.style.display = 'block';
-                    document.getElementById('tabla-merito-fallback').style.display = 'none';
+                btnOct.addEventListener('click', () => {
+                    const srcOct = document.getElementById('select-mes-oct').value;
+                    toggleMes('oct', srcOct, btnOct, btnNov);
                 });
             }
         });
